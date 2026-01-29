@@ -1,17 +1,26 @@
 import { Routes, Route } from 'react-router-dom';
+import { Header, Footer } from './components';
 import styled from 'styled-components';
 
+const Page = styled.div`
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+	max-width: 1000px;
+	margin: 0 auto;
+`;
+
 const Content = styled.div`
+	flex: 1;
 	padding: 120px 0;
 `;
+
 const H2 = styled.h2`
-	text-align: center
+	text-align: center;
 `;
-const Header = () => <div>Шапка</div>;
-const Footer = () => <div>Подвал</div>;
 
 export const Blog = () => (
-	<>
+	<Page>
 		<Header />
 		<Content>
 			<h2>Контекст страницы</h2>
@@ -26,5 +35,5 @@ export const Blog = () => (
 			</Routes>
 		</Content>
 		<Footer />
-	</>
+	</Page>
 );
