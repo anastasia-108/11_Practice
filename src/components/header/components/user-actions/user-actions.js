@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { IconButton, IconLinkButton, PrimaryLinkButton } from '../../../../utils';
 import styled from 'styled-components';
 
@@ -19,15 +19,6 @@ export const UserActions = ({ onLogin, onBack, onCreatePost, onOpenUsers }) => {
 
 	return (
 		<Actions>
-			{/* <IconButton
-				onClick={onLogin}
-				title="login"
-				iconClass="fa-sign-out"
-				size="18px"
-				iconMargin="0 0 0 7px"
-			>
-				login
-			</IconButton> */}
 			<PrimaryLinkButton to="/login">Войти</PrimaryLinkButton>
 			<IconGroup>
 				<IconButton
@@ -45,7 +36,6 @@ export const UserActions = ({ onLogin, onBack, onCreatePost, onOpenUsers }) => {
 					size="18px"
 					iconMargin="0 0 0 7px"
 				/>
-
 				<IconLinkButton
 					to="/users"
 					title="Пользователи"

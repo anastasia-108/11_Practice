@@ -23,7 +23,7 @@ export const Blog = () => (
 	<Page>
 		<Header />
 		<Content>
-			<h2>Контекст страницы</h2>
+			<H2>Контекст страницы</H2>
 			<Routes>
 				<Route path="/" element={<div>Главная страница</div>}></Route>
 				<Route path="/login" element={<div>Авторизация</div>}></Route>
