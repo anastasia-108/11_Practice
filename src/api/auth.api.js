@@ -1,14 +1,14 @@
 import { get, post } from './http';
-import { generateDate } from './../utils';
-import { ROLES } from './../constants';
-import { createSession } from './create-session';
+import { generateDate } from '../utils';
+import { ROLE } from '../constants';
+import { sessions } from './sessions';
 
-export const authorize = async (authLogin, authPassword) => {
+export const authorizeRequest = async (authLogin, authPassword) => {
 	const { data: users, error } = await get('/users');
 
 	if (error) {
 		return {
-			error: 'Сервер недотупен',
+			error: 'Сервер недоcтупен',
 			res: null,
 		};
 	}
@@ -31,16 +31,21 @@ export const authorize = async (authLogin, authPassword) => {
 
 	return {
 		error: null,
-		res: createSession(user),
+		res: {
+			id: user.id,
+			login: user.login,
+			role_id: user.role_id,
+			session: sessions.create(user),
+		},
 	};
-};
+} ;
 
-export const register = async (regLogin, regPassword) => {
+export const registerRequest = async (regLogin, regPassword) => {
 	const { data: users, error } = await get('/users');
 
 	if (error) {
 		return {
-			error: 'Сервер недотупен',
+			error: 'Сервер недоступен',
 			res: null,
 		};
 	}
@@ -58,7 +63,7 @@ export const register = async (regLogin, regPassword) => {
 		login: regLogin,
 		password: regPassword,
 		registred_at: generateDate(),
-		role_id: ROLES.READER,
+		role_id: ROLE.READER,
 	});
 
 	if (postError) {
@@ -68,9 +73,17 @@ export const register = async (regLogin, regPassword) => {
 		};
 	}
 
-
 	return {
 		error: null,
-		res: createSession(addUser),
+		res: {
+			id: addUser.id,
+			login: addUser.login,
+			role_id: addUser.role_id,
+			session: sessions.create(addUser),
+		},
 	};
 };
+
+export const logoutRequest = (session) => {
+	sessions.remove(session);
+}

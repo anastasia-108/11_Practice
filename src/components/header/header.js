@@ -17,6 +17,7 @@ export const Header = styled(HeaderContainer)`
 	padding: 0 54px;
 	box-shadow: 0 7px 10px rgba(155, 155, 155, 0.3);
 	background-color: #fff;
+	border-radius: 0 0 8px 8px;
 
 	display: flex;
 	justify-content: space-between;

@@ -16,6 +16,7 @@ export const Footer = styled(FooterContainer)`
 	box-shadow: 0 -7px 10px rgba(155, 155, 155, 0.3);
 	background-color: #fff;
 
+	border-radius: 8px 8px 0 0;
 	display: flex;
 	justify-content: space-between;
 	align-items: center;

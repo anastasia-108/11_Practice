@@ -2,10 +2,15 @@ import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 import { Icon } from '../../../../utils';
 
+const LogoText = styled.div`
+	margin-left: 7px;
+	`;
+
+
 const LogoLargeText = styled.div`
 	font-size: 37px;
 	font-weight: 700;
-	line-height: 40px;
+    line-height: 1;
 `;
 
 const LogoSmallText = styled.div`
@@ -15,11 +20,11 @@ const LogoSmallText = styled.div`
 
 const LogoContainer = ({ className }) => (
 	<Link className={className} to="/">
-		<Icon iconClass="fa-code" size="65px" margin="0 7px 0 0" />
-		<div>
+		<Icon iconClass="fa-code" size="65px" />
+		<LogoText>
 			<LogoLargeText>Блог</LogoLargeText>
 			<LogoSmallText>веб-разработчика</LogoSmallText>
-		</div>
+		</LogoText>
 	</Link>
 );
 

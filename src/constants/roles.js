@@ -1,4 +1,4 @@
-export const ROLES = {
+export const ROLE = {
 	ADMIN: 0,
 	MODERATOR: 1,
 	READER: 2,

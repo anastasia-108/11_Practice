@@ -1,0 +1,4 @@
+export const USER_TYPE = {
+	SET_USER: 'USER/SET_USER',
+	LOGOUT: 'USER/LOGOUT',
+};

@@ -1,4 +1,4 @@
-import { ROLES } from "../constants";
+import { ROLE } from "../constants";
 import { removeComment, removePost } from "./session";
 
 export const createSession = (user) => {
@@ -15,16 +15,16 @@ export const createSession = (user) => {
 	};
 
 	switch (user.role_id) {
-		case ROLES.ADMIN: {
+		case ROLE.ADMIN: {
 			session.removeComment = removeComment;
 			session.removePost = removePost;
 			break;
 		}
-		case ROLES.MODERATOR: {
+		case ROLE.MODERATOR: {
 			session.removeComment = removeComment;
 			break;
 		}
-		case ROLES.READER: {
+		case ROLE.READER: {
 			break;
 		}
 		default:
