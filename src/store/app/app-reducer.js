@@ -1,10 +1,10 @@
-import { USER_TYPE } from './../user';
+import { USER_TYPE } from '../user/user-types';
 
-const initialUserState = {
+const initialState = {
 	wasLogout: false,
 };
 
-export const appReducer = (state = initialUserState, action) => {
+export const appReducer = (state = initialState, action) => {
 	switch (action.type) {
 		case USER_TYPE.LOGOUT:
 			return {

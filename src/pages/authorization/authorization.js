@@ -1,11 +1,5 @@
-import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { useDispatch, useStore, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
-import { authValidationSchema } from './auth-validation-schema';
+import { authValidationSchema } from '../../utils/validation';
 import { authorizeRequest } from '../../api';
-import { setUser, selectUserRole } from '../../store/user';
 import {
 	FormLayout,
 	FormError,
@@ -14,61 +8,18 @@ import {
 	PrimaryLinkButton,
 	H2,
 } from '../../utils';
-import { ROLE } from '../../constants';
+import { useAuthForm } from '../../hooks';
 
 export const Authorization = () => {
 	const {
 		register,
-		reset,
 		handleSubmit,
-		formState: { errors, isSubmitting, isValid },
-	} = useForm({
-		defaultValues: {
-			login: '',
-			password: '',
-		},
-		mode: 'onChange',
-		resolver: yupResolver(authValidationSchema),
-	});
-
-	const [serverError, setServerError] = useState(null);
-
-	const dispatch = useDispatch();
-
-	const navigate = useNavigate();
-
-	const store = useStore();
-
-	const roleId = useSelector(selectUserRole);
-
-	useEffect(() => {
-		let currentWasLogout = store.getState().app.wasLogout;
-
-		return store.subscribe(() => {
-			let previousWasLogout = currentWasLogout;
-			currentWasLogout = store.getState().app.wasLogout;
-
-			if (currentWasLogout !== previousWasLogout) {
-				reset();
-			}
-		});
-	}, [reset, store]);
-
-	const onSubmit = async ({ login, password }) => {
-		const { error, res } = await authorizeRequest(login, password);
-		if (error) {
-			setServerError(`Ошибка запроса: ${error}`);
-			return;
-		}
-		dispatch(setUser(res));
-	};
-
-	if (roleId !== ROLE.GUEST) {
-		navigate('/');
-	}
-
-	const errorMessage = errors.login?.message || errors.password?.message || serverError;
-
+		isSubmitting,
+		isValid,
+		errorMessage,
+		onSubmit,
+		setServerError,
+	} = useAuthForm(authValidationSchema, { login: '', pasword: '' }, authorizeRequest);
 	return (
 		<>
 			<H2>Авторизация</H2>
@@ -96,7 +47,7 @@ export const Authorization = () => {
 					bgcolor="#ffffff"
 					color="#000000"
 				>
-					Регистрация
+					Зарегистрироваться
 				</PrimaryLinkButton>
 				{errorMessage && <FormError>{errorMessage}</FormError>}
 			</FormLayout>

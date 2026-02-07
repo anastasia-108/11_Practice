@@ -4,7 +4,9 @@ import { ROLE } from '../constants';
 import { sessions } from './sessions';
 
 export const authorizeRequest = async (authLogin, authPassword) => {
-	const { data: users, error } = await get('/users');
+	const { data: users, error } = await get(
+		`/users?login=${authLogin}&password=${authPassword}`,
+	);
 
 	if (error) {
 		return {
@@ -13,21 +15,14 @@ export const authorizeRequest = async (authLogin, authPassword) => {
 		};
 	}
 
-	const user = users.find(({ login }) => login === authLogin);
-
-	if (!user) {
+	if (!users.length) {
 		return {
-			error: 'Такой пользователь не найден',
+			error: 'Неверный логин или пароль',
 			res: null,
 		};
 	}
 
-	if (authPassword !== user.password) {
-		return {
-			error: 'Неверный пароль',
-			res: null,
-		};
-	}
+	const user = users[0];
 
 	return {
 		error: null,
@@ -38,7 +33,7 @@ export const authorizeRequest = async (authLogin, authPassword) => {
 			session: sessions.create(user),
 		},
 	};
-} ;
+};
 
 export const registerRequest = async (regLogin, regPassword) => {
 	const { data: users, error } = await get('/users');
@@ -86,4 +81,4 @@ export const registerRequest = async (regLogin, regPassword) => {
 
 export const logoutRequest = (session) => {
 	sessions.remove(session);
-}
+};
