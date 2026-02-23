@@ -1,5 +1,5 @@
 import { authValidationSchema } from '../../utils/validation';
-import { authorizeRequest } from '../../api';
+import { server } from '../../bff';
 import {
 	FormLayout,
 	FormError,
@@ -19,7 +19,7 @@ export const Authorization = () => {
 		errorMessage,
 		onSubmit,
 		setServerError,
-	} = useAuthForm(authValidationSchema, { login: '', pasword: '' }, authorizeRequest);
+	} = useAuthForm(authValidationSchema, { login: '', pasword: '' }, server.authorizeRequest);
 	return (
 		<>
 			<H2>Авторизация</H2>

@@ -9,4 +9,6 @@ export * from './ui/form/form-layout';
 export * from './ui/form/input';
 export * from './ui/form/form-error';
 export * from './ui/title/h2'
-
+export * from './ui/row/row-with-action';
+export * from './ui/table/table';
+export * from './ui/table/table-row';

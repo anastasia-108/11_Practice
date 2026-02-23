@@ -4,8 +4,7 @@ import { Icon } from '../../../../utils';
 
 const LogoText = styled.div`
 	margin-left: 7px;
-	`;
-
+`;
 
 const LogoLargeText = styled.div`
 	font-size: 37px;

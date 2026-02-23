@@ -9,7 +9,7 @@ import {
 	selectUserSession,
 } from '../../../../store/user';
 import { ROLE } from '../../../../constants';
-import { logoutRequest } from '../../../../api';
+import { server } from '../../../../bff';
 
 const Actions = styled.div`
 	display: flex;
@@ -38,7 +38,7 @@ export const UserActions = ({ onLogin, onBack, onCreatePost, onOpenUsers }) => {
 	const session = useSelector(selectUserSession);
 
 	const onLogout = () => {
-		logoutRequest(session);
+		server.logoutRequest(session);
 		dispatch(logoutUser());
 	};
 

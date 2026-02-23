@@ -1,5 +1,5 @@
 import { regValidationSchema } from '../../utils/validation';
-import { registerRequest } from '../../api';
+import { server } from '../../bff';
 import { FormLayout, FormError, Input, PrimaryButton, H2 } from '../../utils';
 import { useAuthForm } from '../../hooks';
 
@@ -15,7 +15,7 @@ export const Registration = () => {
 	} = useAuthForm(
 		regValidationSchema,
 		{ login: '', password: '', passcheck: '' },
-		registerRequest,
+		server.registerRequest,
 	);
 
 	return (
