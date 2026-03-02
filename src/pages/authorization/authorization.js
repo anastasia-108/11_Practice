@@ -19,7 +19,7 @@ export const Authorization = () => {
 		errorMessage,
 		onSubmit,
 		setServerError,
-	} = useAuthForm(authValidationSchema, { login: '', pasword: '' }, server.authorizeRequest);
+	} = useAuthForm(authValidationSchema, { login: '', password: '' }, server.authorizeRequest);
 	return (
 		<>
 			<H2>Авторизация</H2>

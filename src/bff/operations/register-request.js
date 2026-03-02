@@ -1,11 +1,11 @@
-import { get, post } from '../http';
-import { generateDate } from '../../utils';
+import { generateDate } from '../utils';
 import { ROLE } from '../constants';
 import { sessions } from '../sessions';
+import * as usersApi from '../api';
 
 
-export const registerRequest = async (regLogin, regPassword) => {
-	const { data: users, error } = await get('/users');
+export const registerRequest = async ({ login, password }) => {
+	const { data: existingUser, error } = await usersApi.getUserByLogin(login);
 
 	if (error) {
 		return {
@@ -14,18 +14,16 @@ export const registerRequest = async (regLogin, regPassword) => {
 		};
 	}
 
-	const user = users.find(({ login }) => login === regLogin);
-
-	if (user) {
+	if (existingUser.length) {
 		return {
 			error: 'Такой пользователь уже существует',
 			res: null,
 		};
 	}
 
-	const { data: addUser, error: postError } = await post('/users', {
-		login: regLogin,
-		password: regPassword,
+	const { data: newUser, error: postError } = await usersApi.createUser({
+		login,
+		password,
 		registred_at: generateDate(),
 		role_id: ROLE.READER,
 	});
@@ -40,10 +38,11 @@ export const registerRequest = async (regLogin, regPassword) => {
 	return {
 		error: null,
 		res: {
-			id: addUser.id,
-			login: addUser.login,
-			role_id: addUser.role_id,
-			session: sessions.create(addUser),
+			id: newUser.id,
+			login: newUser.login,
+			roleId: newUser.role_id,
+			registredAt: newUser.registred_at,
+			session: sessions.create(newUser),
 		},
 	};
 };

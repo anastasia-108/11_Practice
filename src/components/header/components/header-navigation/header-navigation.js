@@ -1,10 +1,11 @@
+import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
 const NavigationContainer = ({ className }) => (
 	<div className={className}>
-		<a href="#">Веб-технологии</a>
-		<a href="#">Написание кода</a>
-		<a href="#">Разбор ошибок</a>
+		<Link to="#">Веб-технологии</Link>
+		<Link to="#">Написание кода</Link>
+		<Link to="#">Разбор ошибок</Link>
 	</div>
 );
 

@@ -1,20 +1,18 @@
-import { get, post } from '../http';
-import { generateDate } from '../../utils';
-import { ROLE } from '../constants';
 import { sessions } from '../sessions';
+import * as rolesApi from '../api';
+import { ROLE } from '../constants';
 
 export const fetchRoles = async (userSession) => {
+	const accessRole = [ROLE.ADMIN];
 
-	const user = users.find(({ login }) => login === regLogin);
-
-	if (!checkAccess(userSession)) {
+	if (!sessions.access(userSession, accessRole)) {
 		return {
 			error: 'Доступ запрещен',
 			res: null,
 		};
 	}
 
-	const { data: roles, error } = await get('/roles');
+	const { data: roles, error } = await rolesApi.getRoles();
 
 	if (error) {
 		return {

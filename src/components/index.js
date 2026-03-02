@@ -1,3 +1,3 @@
-export { Header } from "./header/header";
-export { Footer } from "./footer/footer";
-export { Icon } from "../utils/ui/icon/icon";
+export { Header } from './header/header';
+export { Footer } from './footer/footer';
+export { Content } from './content/content';

@@ -46,8 +46,8 @@ export const del = (url) =>
 		method: 'DELETE',
 	});
 
-export const put = (url, body) =>
+export const patch = (url, body) =>
 	request(url, {
-		method: 'PUT',
+		method: 'PATCH',
 		body: JSON.stringify(body),
 	});

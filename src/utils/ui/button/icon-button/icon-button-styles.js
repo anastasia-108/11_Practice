@@ -16,4 +16,9 @@ export const iconButtonStyles = `
 	&:hover {
 		opacity: 0.7;
 	}
+
+	&:disabled {
+	opacity: 0.3;
+    cursor: not-allowed;
+}
 `;

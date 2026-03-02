@@ -1,4 +1,4 @@
-export * from './generate-date';
+export * from '../bff/utils/generate-date';
 export * from './ui/icon/icon';
 export * from './ui/button/icon-button/icon-button';
 export * from './ui/button/icon-button/icon-link-button';

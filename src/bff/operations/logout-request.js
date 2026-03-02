@@ -1,5 +1,5 @@
 import { sessions } from '../sessions';
 
-export const logoutRequest = async (session) => {
-	sessions.remove(session);
+export const logoutRequest = async (userSession) => {
+	sessions.remove(userSession);
 };

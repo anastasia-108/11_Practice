@@ -42,7 +42,7 @@ export const Registration = () => {
 					width="100%"
 					disabled={!isValid || isSubmitting}
 				>
-					Войти
+					Зарегистрироваться
 				</PrimaryButton>
 				{errorMessage && <FormError>{errorMessage}</FormError>}
 			</FormLayout>

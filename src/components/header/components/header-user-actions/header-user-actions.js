@@ -30,7 +30,7 @@ const UserLogin = styled.p`
 	line-height: 1;
 `;
 
-export const UserActions = ({ onLogin, onBack, onCreatePost, onOpenUsers }) => {
+export const UserActions = () => {
 	const navigate = useNavigate();
 	const dispatch = useDispatch();
 	const roleId = useSelector(selectUserRole);
@@ -72,12 +72,14 @@ export const UserActions = ({ onLogin, onBack, onCreatePost, onOpenUsers }) => {
 					iconClass="fa-file-text-o"
 					size="18px"
 				/>
-				<IconLinkButton
-					to="/users"
-					title="Пользователи"
-					iconClass="fa-users"
-					size="18px"
-				/>
+				{roleId === ROLE.ADMIN && (
+					<IconLinkButton
+						to="/users"
+						title="Пользователи"
+						iconClass="fa-users"
+						size="18px"
+					/>
+				)}
 			</IconGroup>
 		</Actions>
 	);
