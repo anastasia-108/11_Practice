@@ -1,22 +1,23 @@
-export const sessions = {
-	list: {},
+import { addSession, fetchSession, removeSession } from './operations';
 
+export const sessions = {
 	create(user) {
 		const hash = Math.random().toString(36).slice(2);
-		this.list[hash] = user;
+		addSession(hash, user);
 		return hash;
 	},
 
-	get(hash) {
-		return this.list[hash] || null;
+	async remove(hash) {
+		const session = await fetchSession(hash);
+		if (!session?.res) {
+			return false;
+		}
+		removeSession(session.res.id);
 	},
 
-	remove(hash) {
-		delete this.list[hash];
-	},
+	async access(hash, accessRoles) {
+		const session = await fetchSession(hash);
 
-	access(hash, accessRoles) {
-		const user = this.list[hash];
-		return !!user && !accessRoles.includes(user.roleId);
+		return !!session.res.user && !accessRoles.includes(session.res.user.roleId);
 	},
 };

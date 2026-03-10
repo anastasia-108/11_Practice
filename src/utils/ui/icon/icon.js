@@ -6,4 +6,6 @@ const IconContainer = ({ className, iconClass }) => (
 
 export const Icon = styled(IconContainer)`
 	font-size: ${({ size }) => size || 'inherit'};
+	height: ${({ size }) => size || 'inherit'};
+	width: ${({ size }) => size || 'inherit'};
 `;

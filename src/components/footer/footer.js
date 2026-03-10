@@ -13,6 +13,7 @@ export const Footer = styled(FooterContainer)`
 	height: 120px;
 	width: 1000px;
 	bottom: 0;
+	margin-top: auto;
 	padding: 0 54px;
 	box-shadow: 0 -7px 10px rgba(155, 155, 155, 0.3);
 	background-color: #fff;

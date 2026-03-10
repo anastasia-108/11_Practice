@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import styled from 'styled-components';
-import { RowWithAction, IconButton, TableRow } from '../../../utils';
-import { useServerRequest } from '../../../hooks';
+import { RowWithAction, IconButton, TableRow } from '../../../../utils';
+import { useServerRequest } from '../../../../hooks';
 
 const SelectColumn = styled.div`
 	display: flex;
@@ -27,7 +27,8 @@ export const UserRow = ({
 	};
 
 	const onRoleSave = (userId, newUserRoleId) => {
-		requestServer('updateUserRole', userId, newUserRoleId).then(() => {
+		requestServer('updateUserRole', userId, newUserRoleId).then((res) => {
+			if(res.error) return;
 			setInitialRoleId(newUserRoleId);
 		});
 	};

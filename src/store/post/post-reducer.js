@@ -1,10 +1,23 @@
+import { POST_TYPE } from "./post-types";
+
 const initialPostState = {
+	id: '',
+	title: '',
+	imageUrl: '',
+	content: '',
+	publishedAt: '',
+	comments: [],
 
 };
 
-export const postReduser = (state = initialPostState, action) => {
-	switch (action.type) {
-		default:
-			return state;
-	}
+export const postReducer = (state = initialPostState, action) => {
+		switch (action.type) {
+			case POST_TYPE.SET_POST_DATA:
+				return {
+					...state,
+					...action.payload,
+				};
+			default:
+				return state;
+		}
 };

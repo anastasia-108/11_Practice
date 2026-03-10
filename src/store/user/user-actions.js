@@ -5,6 +5,6 @@ export const setUser = (user) => ({
 	payload: user,
 });
 
-export const logoutUser = (session) => ({
+export const logoutUser = (sessionHash) => ({
 	type: USER_TYPE.LOGOUT,
 });

@@ -32,6 +32,7 @@ export const useAuthForm = (validationSchema, defaultValues, submitRequest) => {
 			return;
 		}
 		dispatch(setUser(res));
+		sessionStorage.setItem('userData', JSON.stringify(res));
 	};
 
 	useEffect(() => {

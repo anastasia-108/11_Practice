@@ -6,7 +6,7 @@ import {
 	logoutUser,
 	selectUserRole,
 	selectUserLogin,
-	selectUserSession,
+	selectUserSessionHash,
 } from '../../../../store/user';
 import { ROLE } from '../../../../constants';
 import { server } from '../../../../bff';
@@ -35,11 +35,15 @@ export const UserActions = () => {
 	const dispatch = useDispatch();
 	const roleId = useSelector(selectUserRole);
 	const login = useSelector(selectUserLogin);
-	const session = useSelector(selectUserSession);
+	const hash = useSelector(selectUserSessionHash);
 
-	const onLogout = () => {
-		server.logoutRequest(session);
-		dispatch(logoutUser());
+	const onLogout = async () => {
+		if (!hash) {
+			return;
+		}
+		await server.logoutRequest(hash);
+		dispatch(logoutUser(hash));
+		sessionStorage.removeItem('userData');
 	};
 
 	return (
@@ -60,7 +64,6 @@ export const UserActions = () => {
 			)}
 			<IconGroup>
 				<IconButton
-					to="/"
 					onClick={() => navigate(-1)}
 					title="Назад"
 					iconClass="fa-backward"

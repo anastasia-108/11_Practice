@@ -1,11 +1,11 @@
-import { generateDate } from '../utils';
-import { ROLE } from '../constants';
-import { sessions } from '../sessions';
-import * as usersApi from '../api';
+import { generateDate } from '../../utils';
+import { ROLE } from '../../constants';
+import { sessions } from '../../sessions';
+import * as api from '../../api';
 
 
 export const registerRequest = async ({ login, password }) => {
-	const { data: existingUser, error } = await usersApi.getUserByLogin(login);
+	const { data: existingUser, error } = await api.getUserByLogin(login);
 
 	if (error) {
 		return {
@@ -21,7 +21,7 @@ export const registerRequest = async ({ login, password }) => {
 		};
 	}
 
-	const { data: newUser, error: postError } = await usersApi.createUser({
+	const { data: newUser, error: postError } = await api.createUser({
 		login,
 		password,
 		registred_at: generateDate(),

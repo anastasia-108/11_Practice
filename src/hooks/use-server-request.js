@@ -1,14 +1,18 @@
 import { useSelector } from 'react-redux';
 import { useCallback } from 'react';
-import { selectUserSession } from '../store/user';
+import { selectUserSessionHash } from '../store/user';
 import { server } from '../bff';
 
-export const useServerRequest = (operation, ...params) => {
-	const session = useSelector(selectUserSession);
+export const useServerRequest = () => {
+	const session = useSelector(selectUserSessionHash);
 
 	return useCallback(
 		(operation, ...params) => {
-			const requestParams = ['register', 'authorize'].includes(operation)
+			const requestParams = [
+				'register',
+				'authorize',
+				'fetchPostWithComments',
+			].includes(operation)
 				? params
 				: [session, ...params];
 

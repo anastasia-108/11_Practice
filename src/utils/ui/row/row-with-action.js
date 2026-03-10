@@ -17,7 +17,7 @@ const RowWithActionContainer = ({
 	iconSize,
 }) => (
 	<div className={className}>
-		<RowContent>{children}</RowContent>
+		<RowContent >{children}</RowContent>
 		<IconButton
 			onClick={onClick}
 			title={title}

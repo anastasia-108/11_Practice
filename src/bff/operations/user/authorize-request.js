@@ -1,8 +1,8 @@
-import { sessions } from '../sessions';
-import * as usersApi from '../api';
+import { sessions } from '../../sessions';
+import * as api from '../../api';
 
 export const authorizeRequest = async ({ login, password }) => {
-	const { data: user, error } = await usersApi.getUserByLogin(login);
+	const { data: user, error } = await api.getUserByLogin(login);
 	const authPassword = password;
 
 	if (error) {

@@ -1,19 +1,3 @@
-import {
-	authorizeRequest,
-	registerRequest,
-	logoutRequest,
-	fetchUsers,
-	fetchRoles,
-	updateUserRole,
-	removeUser,
-} from './operations';
+import * as server from './operations';
 
-export const server = {
-	authorizeRequest,
-	registerRequest,
-	logoutRequest,
-	fetchUsers,
-	fetchRoles,
-	updateUserRole,
-	removeUser,
-};
+export { server };

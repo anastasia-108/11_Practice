@@ -16,7 +16,7 @@
 - пользователи - users: id / login / password / registred_at / role_id
 - роли - roles: id / name
 - статьи - posts: id / title / image_url / content / published_at
-- комментарии - comments: id / author_id / post_id / content
+- комментарии - comments: id / author_id / post_id / content / published_at
 
 Схема состояния на BFF:
 
@@ -26,5 +26,7 @@
 
 - user: id / login / role_id / sessionKey
 - posts: массив post: id / title / imageUrl / publishedAt / commentCount
-- post: id / title / imageUrl / content / publishedAt / comment: массив comment: id / author / content / publishedAt
+- post: id / title / imageUrl / content / publishedAt / comments: массив comment: id / author / content / publishedAt
 - users: массив user: id / login / registredAt / role
+
+npx json-server --watch db.json --port 3005
