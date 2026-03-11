@@ -54,7 +54,6 @@ export const UserActions = () => {
 				<IconGroup>
 					<UserLogin size="18px">{login}</UserLogin>
 					<IconButton
-						to="/"
 						onClick={onLogout}
 						title="Выход"
 						iconClass="fa-sign-out"

@@ -1,10 +1,10 @@
 import { Routes, Route } from 'react-router-dom';
-import { Header, Footer } from './components';
-import styled from 'styled-components';
-import { Authorization, Registration, Users } from './pages';
-import { Post } from './pages/post/post';
 import { useDispatch } from 'react-redux';
 import { useLayoutEffect } from 'react';
+import styled from 'styled-components';
+import { Header, Footer, Modal } from './components';
+import { Authorization, Registration, Users } from './pages';
+import { Post } from './pages/post/post';
 import { setUser } from './store/user';
 
 const Page = styled.div`
@@ -54,6 +54,7 @@ export const Blog = () => {
 				</Routes>
 			</Content>
 			<Footer />
+			<Modal />
 		</Page>
 	);
 };

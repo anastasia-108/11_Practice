@@ -3,8 +3,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import styled from 'styled-components';
 import { selectUserId } from '../../../../store/user';
 import { useServerRequest } from '../../../../hooks';
-import { addCommentAsync } from '../../../../store/post';
+import { addCommentAsync, removeCommentAsync } from '../../../../store/post';
 import { Icon, RowWithAction } from '../../../../utils';
+import { closeModal, openModal } from '../../../../store/app';
 
 const Textarea = styled.textarea`
 	flex: 1;
@@ -60,9 +61,21 @@ const PostCommentsContainer = ({ comments, postId }) => {
 	const requestServer = useServerRequest();
 
 	const onNewCommentAdd = (userId, postId, content) => {
-		console.log('postCommentsContainer userId', userId)
 		dispatch(addCommentAsync(requestServer, userId, postId, content));
 		setNewComment('');
+	};
+
+	const onCommentDelete = (commentId) => {
+		dispatch(
+			openModal({
+				text: 'Удалить комментарий?',
+				onConfirm: () => {
+					dispatch(removeCommentAsync(requestServer, postId, commentId));
+					dispatch(closeModal);
+				},
+				onCancel: () => dispatch(closeModal),
+			}),
+		);
 	};
 
 	return (
@@ -86,12 +99,12 @@ const PostCommentsContainer = ({ comments, postId }) => {
 				{comments.map(({ id, content, publishedAt, author }) => (
 					<RowWithAction
 						key={id}
-						onClick={() => {}}
+						onClick={() => onCommentDelete(id)}
 						title="Удалить комментарий"
 						iconClass="fa-trash-o"
 						iconSize="18px"
 					>
-						<Comment id={id}>
+						<Comment>
 							<CommentHeader>
 								<CommentHeaderContent>
 									<Icon iconClass="fa-user-circle-o" />

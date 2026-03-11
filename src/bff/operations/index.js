@@ -6,6 +6,7 @@ export * from './user/update-user-role';
 export * from './user/remove-user';
 export * from './role/fetch-roles';
 export * from './post/fetch-post-with-comments';
+export * from './post/remove-post-comment';
 export * from './post/add-comment';
 export * from './post/fetch-comments';
 export * from './session/add-session';

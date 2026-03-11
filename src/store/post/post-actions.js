@@ -22,3 +22,12 @@ export const addCommentAsync =
 		}
 		dispatch(setPostData(postData.res));
 	};
+
+export const removeCommentAsync =
+	(requestServer, postId, commentId) => async (dispatch) => {
+		const postData = await requestServer('removePostComment', postId, commentId);
+		if (postData.error) {
+			return;
+		}
+		dispatch(setPostData(postData.res));
+	};
