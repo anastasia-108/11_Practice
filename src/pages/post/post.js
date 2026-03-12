@@ -1,13 +1,14 @@
 import styled from 'styled-components';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useMatch, useParams } from 'react-router-dom';
 import { useServerRequest } from '../../hooks';
-import { PostContent, PostComments } from './components';
+import { PostContent, PostComments, PostForm } from './components';
 import { loadPostAsync, selectPost } from '../../store/post';
 
 const PostContainer = () => {
 	const dispatch = useDispatch();
+	const isEditing = useMatch('/post/:postId/edit');
 	const { postId } = useParams();
 	const requestServer = useServerRequest();
 	const post = useSelector(selectPost);
@@ -19,8 +20,14 @@ const PostContainer = () => {
 
 	return (
 		<>
-			<PostContent {...post} />
-			<PostComments comments={post?.comments || []} postId={post.id} />
+			{isEditing ? (
+				<PostForm {...post} />
+			) : (
+				<>
+					<PostContent {...post} />
+					<PostComments comments={post?.comments || []} postId={post.id} />
+				</>
+			)}
 		</>
 	);
 };

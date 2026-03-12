@@ -7,6 +7,7 @@ export const FormLayout = styled.form`
 	padding: 0 0 25px;
 	gap: 8px;
 
-	width: 360px;
+	width: ${({ width = '360px' }) => width};
+
 	margin: 0px auto;
 `;

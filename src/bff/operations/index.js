@@ -9,6 +9,7 @@ export * from './post/fetch-post-with-comments';
 export * from './post/remove-post-comment';
 export * from './post/add-comment';
 export * from './post/fetch-comments';
+export * from './post/save-post';
 export * from './session/add-session';
 export * from './session/fetch-session';
 export * from './session/remove-session';

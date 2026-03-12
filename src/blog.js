@@ -3,8 +3,7 @@ import { useDispatch } from 'react-redux';
 import { useLayoutEffect } from 'react';
 import styled from 'styled-components';
 import { Header, Footer, Modal } from './components';
-import { Authorization, Registration, Users } from './pages';
-import { Post } from './pages/post/post';
+import { Authorization, Registration, Users, Post } from './pages';
 import { setUser } from './store/user';
 
 const Page = styled.div`
@@ -49,6 +48,7 @@ export const Blog = () => {
 					<Route path="/register" element={<Registration />} />
 					<Route path="/users" element={<Users />} />
 					<Route path="/post/:postId" element={<Post />} />
+					<Route path="/post/:postId/edit" element={<Post />} />
 					<Route path="/post" element={<div>Новая статья</div>} />
 					<Route path="*" element={<div>Ошибка</div>} />
 				</Routes>

@@ -14,7 +14,9 @@ export const updateUserRole = async (hash, userId, roleId) => {
 	}
 
 	const { error } = await api.setUserRole(userId, roleId);
-	if (error) return { error: 'Не удалось обновить роль', res: null };
+	if (error) {
+		return { error: 'Не удалось обновить роль', res: null };
+	}
 	return {
 		error: null,
 		res: true,
