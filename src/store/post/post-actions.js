@@ -5,6 +5,10 @@ export const setPostData = (postData) => ({
 	payload: postData,
 });
 
+export const resetPostData = {
+	type: POST_TYPE.RESET_POST_DATA,
+};
+
 export const loadPostAsync = (requestServer, postId) => async (dispatch) => {
 	const postData = await requestServer('fetchPostWithComments', postId);
 	if (postData.error) {
@@ -19,6 +23,15 @@ export const savePostAsync = (requestServer, postId, newPostData) => async (disp
 		return;
 	}
 	dispatch(setPostData(postData.res));
+	return postData.res;
+};
+
+export const removePostAsync = (requestServer, postId) => async () => {
+	const postData = await requestServer('removePost', postId);
+	if (postData.error) {
+		return;
+	}
+	return postData;
 };
 
 export const addCommentAsync =

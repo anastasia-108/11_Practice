@@ -24,7 +24,7 @@ const Text = styled.div`
 	white-space: pre-line;
 `;
 
-const PostContentContainer = ({ id, title, imageUrl, content, publishedAt }) => {
+const PostContentContainer = ({ post: { id, title, imageUrl, content, publishedAt } }) => {
 	const navigate = useNavigate();
 
 	return (
@@ -34,12 +34,12 @@ const PostContentContainer = ({ id, title, imageUrl, content, publishedAt }) => 
 				<Header>
 					<H3>{title}</H3>
 					<PostMetaRow
+						id={id}
 						publishedAt={publishedAt}
 						editButtonOnClick={() => navigate(`/post/${id}/edit`)}
 						editButtonTitle="Редактировать статью"
 						editButtonClass="fa-pencil"
 						editButtonSize="18px"
-						onDelete={() => {}}
 					/>
 				</Header>
 				<Text>{content}</Text>

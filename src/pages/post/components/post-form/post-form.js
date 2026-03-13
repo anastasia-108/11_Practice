@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
@@ -17,32 +17,39 @@ const Header = styled.div`
 `;
 
 const Text = styled.div`
+	min-height: 80px;
 	margin: 30px 0;
+	padding: 0 12px;
+	border-radius: 8px;
+	border: 1px solid #ccc;
 	line-height: 1.6;
 	white-space: pre-line;
 `;
 
-const PostFormContainer = ({ id, title, imageUrl, content, publishedAt }) => {
+const PostFormContainer = ({ post: { id, title, imageUrl, content, publishedAt } }) => {
 	const dispatch = useDispatch();
 	const navigate = useNavigate();
 	const requestServer = useServerRequest();
 
-	const titleRef = useRef(null);
-	const imageRef = useRef(null);
+	const [imageUrlValue, setImageUrlValue] = useState(imageUrl);
+	const [titleValue, setTitleValue] = useState(title);
 	const contentRef = useRef(null);
 
+	useLayoutEffect(() => {
+		setImageUrlValue(imageUrl);
+		setTitleValue(title);
+	}, [imageUrl, title]);
+
 	const onSave = () => {
-		const newTitle = titleRef.current.value;
-		const newImageUrl = imageRef.current.value;
 		const newContent = sanitizeContent(contentRef.current.innerHTML);
 
 		dispatch(
 			savePostAsync(requestServer, id, {
-				title: newTitle,
-				imageUrl: newImageUrl,
+				title: titleValue,
+				imageUrl: imageUrlValue,
 				content: newContent,
 			}),
-		).then(() => navigate(`/post/${id}`));
+		).then(({ id }) => navigate(`/post/${id}`));
 	};
 
 	const handlePaste = (event) => {
@@ -58,25 +65,32 @@ const PostFormContainer = ({ id, title, imageUrl, content, publishedAt }) => {
 		}
 	};
 
+	const onImageChange = ({ target }) => setImageUrlValue(target.value);
+	const onTitleChange = ({ target }) => setTitleValue(target.value);
+
 	return (
 		<>
 			<FormLayout width="100%">
 				<Input
-					ref={imageRef}
-					defaultValue={imageUrl}
+					value={imageUrlValue}
 					placeholder="Изображение..."
+					onChange={onImageChange}
 				/>
-				<Input ref={titleRef} defaultValue={title} placeholder="Заголовок..." />
+				<Input
+					value={titleValue}
+					placeholder="Заголовок..."
+					onChange={onTitleChange}
+				/>
 			</FormLayout>
 			<ContainerContent>
 				<Header>
 					<PostMetaRow
+						id={id}
 						publishedAt={publishedAt}
 						editButtonOnClick={onSave}
 						editButtonTitle="Сохранить статью"
 						editButtonClass="fa-floppy-o"
 						editButtonSize="18px"
-						onDelete={() => {}}
 					/>
 				</Header>
 				<Text

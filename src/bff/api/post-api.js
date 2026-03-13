@@ -4,10 +4,14 @@ export const getAllPosts = () => get('/posts');
 
 export const getPost = (postId) => get(`/posts/${postId}`);
 
-export const getComments = (postId) => get(`/comments?post_id=${postId}`);
+export const createPost = (data) => post(`/posts`, data);
 
 export const updatePost = (postId, data) => patch(`/posts/${postId}`, data);
 
+export const deletePost = (id) => del(`/posts/${id}`);
+
 export const createComment = (data) => post(`/comments`, data);
+
+export const getComments = (postId) => get(`/comments?post_id=${postId}`);
 
 export const deleteComment = (id) => del(`/comments/${id}`);

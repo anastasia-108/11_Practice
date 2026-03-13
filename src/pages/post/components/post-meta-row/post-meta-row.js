@@ -1,5 +1,10 @@
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { useServerRequest } from '../../../../hooks';
 import styled from 'styled-components';
 import { Icon, IconButton } from '../../../../utils';
+import { openModal, closeModal } from '../../../../store/app';
+import { removePostAsync } from '../../../../store/post';
 
 const MetaRow = styled.div`
 	display: flex;
@@ -19,19 +24,39 @@ const Actions = styled.div`
 `;
 
 export const PostMetaRow = ({
+	id,
 	publishedAt,
 	editButtonOnClick,
 	editButtonTitle,
 	editButtonClass,
 	editButtonSize,
-	onDelete,
 }) => {
+	const dispatch = useDispatch();
+	const navigate = useNavigate();
+	const requestServer = useServerRequest();
+
+	const onPostDelete = (id) => {
+		dispatch(
+			openModal({
+				text: 'Удалить статью?',
+				onConfirm: () => {
+					dispatch(removePostAsync(requestServer, id)).then(() => {
+						navigate('/');
+					});
+					dispatch(closeModal);
+				},
+				onCancel: () => dispatch(closeModal),
+			}),
+		);
+	};
+
 	return (
 		<MetaRow>
 			<Date>
-				<Icon iconClass="fa-calendar" />
+				{publishedAt && <Icon iconClass="fa-calendar" />}
 				{publishedAt}
 			</Date>
+
 			<Actions>
 				<IconButton
 					onClick={() => editButtonOnClick()}
@@ -39,12 +64,12 @@ export const PostMetaRow = ({
 					iconClass={editButtonClass}
 					size={editButtonSize}
 				/>
-				<IconButton
-					onClick={() => onDelete()}
+				{publishedAt && <IconButton
+					onClick={() => onPostDelete(id)}
 					title="Удалить статью"
 					iconClass="fa-trash"
 					size="18px"
-				/>
+				/>}
 			</Actions>
 		</MetaRow>
 	);
