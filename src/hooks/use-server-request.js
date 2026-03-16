@@ -12,6 +12,7 @@ export const useServerRequest = () => {
 				'register',
 				'authorize',
 				'fetchPostWithComments',
+				'fetchPosts',
 			].includes(operation)
 				? params
 				: [session, ...params];

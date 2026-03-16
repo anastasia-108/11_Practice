@@ -14,4 +14,6 @@ export const createComment = (data) => post(`/comments`, data);
 
 export const getComments = (postId) => get(`/comments?post_id=${postId}`);
 
+export const getAllComments = () => get(`/comments`);
+
 export const deleteComment = (id) => del(`/comments/${id}`);
