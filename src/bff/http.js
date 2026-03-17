@@ -17,17 +17,21 @@ const request = async (url, options = {}) => {
 		if (response.status === 204) {
 			return {
 				data: true,
+				links: null,
 				error: null,
 			};
 		}
 		const data = await response.json();
+		const links = response.headers.get('Link');
 		return {
 			data,
+			links,
 			error: null,
 		};
 	} catch (e) {
 		return {
 			data: null,
+			links: null,
 			error: 'Ошибка сети или сервера',
 		};
 	}

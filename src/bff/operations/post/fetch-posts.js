@@ -1,8 +1,9 @@
 import * as api from '../../api';
 import { getCommentsCount } from '../../utils';
 
-export const fetchPosts = async () => {
-	const { data: posts, error: postsError } = await api.getAllPosts();
+export const fetchPosts = async (page, limit) => {
+	const { data: posts, links, error: postsError } = await api.getAllPosts(page, limit);
+
 	if (postsError) {
 		return {
 			error: 'Сервер недоступен',
@@ -20,7 +21,7 @@ export const fetchPosts = async () => {
 
 	return {
 		error: null,
-		res: posts.map((post) => ({
+		posts: posts.map((post) => ({
 			id: post.id,
 			title: post.title,
 			imageUrl: post.image_url,
@@ -28,5 +29,6 @@ export const fetchPosts = async () => {
 			publishedAt: post.published_at,
 			commentsCount: getCommentsCount(comments, post.id),
 		})),
+		links,
 	};
 };

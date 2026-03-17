@@ -1,6 +1,6 @@
 import { get, post, del, patch } from '../http';
 
-export const getAllPosts = () => get('/posts');
+export const getAllPosts = (page, limit) => get(`/posts?_page=${page}&_limit=${limit}`);
 
 export const getPost = (postId) => get(`/posts/${postId}`);
 

@@ -1,13 +1,15 @@
 import styled from 'styled-components';
 
 export const PrimaryButton = styled.button`
+	width: ${({ width = 'auto' }) => width};
 	padding: 6px 12px;
+	border: ${({ border = '1px solid #000000' }) => border};
 	border-radius: 6px;
 	background-color: ${({ bgcolor = '#000000' }) => bgcolor};
 	color: ${({ color = '#ffffff' }) => color};
-	border: ${({ border = '1px solid #000000' }) => border};
-	cursor: pointer;
-	width: ${({ width = 'auto' }) => width};
+	opacity: ${({ opacity = '1' }) => opacity};
+
+	cursor: ${({ cursor = 'pointer' }) => cursor};
 
 	font-size: 14px;
 	font-weight: 500;
@@ -15,16 +17,11 @@ export const PrimaryButton = styled.button`
 	text-align: center;
 
 	&:hover {
-		opacity: 0.7;
-	}
-
-	&:active {
-		transform: translateY(1px);
+		opacity: 0.5;
 	}
 
 	&:disabled {
-		opacity: 0.4;
-		cursor: not-allowed;
-		transform: translateY(0px);
+		opacity: 0.2;
+		cursor: default;
 	}
 `;

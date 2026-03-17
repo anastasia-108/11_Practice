@@ -117,6 +117,17 @@
         "role_id": 0
       },
       "id": 2
+    },
+    {
+      "hash": "4d01thz9j19",
+      "user": {
+        "id": "001",
+        "login": "sai",
+        "password": "sai108",
+        "registred_at": "2026-02-11 12:00:18",
+        "role_id": 0
+      },
+      "id": 3
     }
   ]
 }
