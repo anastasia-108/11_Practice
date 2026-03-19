@@ -16,6 +16,7 @@ const Page = styled.div`
 `;
 
 const Content = styled.div`
+	height: 100%;
 	width: 880px;
 	margin: 175px auto 30px;
 `;
@@ -43,7 +44,7 @@ export const Blog = () => {
 			<Header />
 			<Content>
 				<Routes>
-					<Route path="/" element={<Main/>} />
+					<Route path="/" element={<Main />} />
 					<Route path="/login" element={<Authorization />} />
 					<Route path="/register" element={<Registration />} />
 					<Route path="/users" element={<Users />} />

@@ -8,7 +8,7 @@ const PaginationContainer = styled.div`
 	gap: 7px;
 `;
 
-export const Pagination = ({ page, lastPage, setPage }) => {
+export const MainPagination = ({ page, lastPage, setPage }) => {
 	return (
 		<PaginationContainer>
 			<PrimaryButton disabled={page === 1} onClick={() => setPage(1)}>

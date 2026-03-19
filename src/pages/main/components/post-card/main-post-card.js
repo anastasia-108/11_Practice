@@ -55,7 +55,7 @@ const PostCardInfoWithIcon = styled.div`
 	gap: 7px;
 `;
 
-export const PostCard = ({ id, title, imageUrl, publishedAt, commentsCount }) => {
+export const MainPostCard = ({ id, title, imageUrl, publishedAt, commentsCount }) => {
 	return (
 		<PostCardContainer>
 			<PostCardSearch />

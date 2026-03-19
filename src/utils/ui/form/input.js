@@ -4,7 +4,8 @@ import styled from 'styled-components';
 const InputContainer = styled.input`
 	height: 30px;
 	width: 100%;
-	padding: 0 12px;
+	padding: ${({ padding = '0 12px' }) => padding};
+
 	border-radius: 8px;
 	border: 1px solid #ccc;
 

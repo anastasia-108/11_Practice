@@ -1,8 +1,12 @@
 import * as api from '../../api';
 import { getCommentsCount } from '../../utils';
 
-export const fetchPosts = async (page, limit) => {
-	const { data: posts, links, error: postsError } = await api.getAllPosts(page, limit);
+export const fetchPosts = async (searchPhrase, page, limit) => {
+	const {
+		data: posts,
+		links,
+		error: postsError,
+	} = await api.getAllPosts(searchPhrase, page, limit);
 
 	if (postsError) {
 		return {
