@@ -10,14 +10,13 @@ export const sessions = {
 	async remove(hash) {
 		const session = await fetchSession(hash);
 		if (!session?.res) {
-			return false;
+			return;
 		}
 		removeSession(session.res.id);
 	},
 
 	async access(hash, accessRoles) {
-		const session = await fetchSession(hash);
-
-		return !!session.res.user && !accessRoles.includes(session.res.user.roleId);
+		const dbSession = await fetchSession(hash);
+		return !!dbSession?.res?.user && !accessRoles.includes(dbSession.res.user.roleId);
 	},
 };

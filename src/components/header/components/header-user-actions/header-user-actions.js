@@ -44,6 +44,7 @@ export const UserActions = () => {
 		await server.logoutRequest(hash);
 		dispatch(logoutUser(hash));
 		sessionStorage.removeItem('userData');
+		navigate('/login');
 	};
 
 	return (

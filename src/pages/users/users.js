@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Content } from '../../components';
-import { H2, Table, TableRow } from '../../utils';
+import { useSelector } from 'react-redux';
+import { selectUserRole } from '../../store/user';
+import { PrivateContent } from '../../components';
+import { checkAccess, H2, Table, TableRow } from '../../utils';
 import { UserRow } from './components/user-row/user-row';
 import { useServerRequest } from '../../hooks';
 import { ROLE } from '../../constants';
@@ -11,6 +13,7 @@ export const Users = () => {
 	const [users, setUsers] = useState([]);
 	const [roles, setRoles] = useState([]);
 	const [errorMessage, setErrorMessage] = useState('');
+	const userRole = useSelector(selectUserRole);
 
 	const requestServer = useServerRequest();
 
@@ -29,17 +32,23 @@ export const Users = () => {
 	};
 
 	useEffect(() => {
+		if (!checkAccess([ROLE.ADMIN], userRole)) {
+			return;
+		}
 		loadUsers();
 	}, [requestServer]);
 
-		const onUserRemove = (userId) => {
+	const onUserRemove = (userId) => {
+		if (!checkAccess([ROLE.ADMIN], userRole)) {
+			return;
+		}
 		requestServer('removeUser', userId).then(() => {
 			loadUsers();
 		});
 	};
 
 	return (
-		<Content error={errorMessage}>
+		<PrivateContent access={[ROLE.ADMIN]} error={errorMessage}>
 			<H2>Пользователи</H2>
 			<Table>
 				<TableRow columns={COLUMNS}>
@@ -60,6 +69,6 @@ export const Users = () => {
 					></UserRow>
 				))}
 			</Table>
-		</Content>
+		</PrivateContent>
 	);
 };

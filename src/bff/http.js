@@ -8,32 +8,33 @@ const request = async (url, options = {}) => {
 			},
 			...options,
 		});
-		if (!response.ok) {
-			return {
-				data: null,
-				error: `HTTP error: ${response.status}`,
-			};
-		}
-		if (response.status === 204) {
-			return {
-				data: true,
-				links: null,
-				error: null,
-			};
-		}
+
 		const data = await response.json();
-		const links = response.headers.get('Link');
+
+		if (!response.ok) {
+			const error = new Error(
+				response.status === 404
+					? 'Такая страница не существует'
+					: 'Что-то пошло не так. Попробуйте еще раз позднее',
+			);
+			error.status = response.status;
+			error.data = data;
+
+			throw error;
+		}
+
 		return {
 			data,
-			links,
-			error: null,
+			links: response.headers.get('Link'),
 		};
-	} catch (e) {
-		return {
-			data: null,
-			links: null,
-			error: 'Ошибка сети или сервера',
-		};
+	} catch (error) {
+		if (error.status) {
+			throw error;
+		}
+
+		const networkError = new Error('Ошибка сети или сервера');
+		networkError.status = null;
+		throw networkError;
 	}
 };
 

@@ -43,7 +43,6 @@ export const Main = () => {
 					return;
 				}
 				setPosts(posts);
-				console.log(links);
 				setLastPage(getLastPageFromLink(links));
 			},
 		);

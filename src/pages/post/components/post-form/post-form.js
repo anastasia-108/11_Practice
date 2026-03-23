@@ -30,7 +30,6 @@ const PostFormContainer = ({ post: { id, title, imageUrl, content, publishedAt }
 	const dispatch = useDispatch();
 	const navigate = useNavigate();
 	const requestServer = useServerRequest();
-
 	const [imageUrlValue, setImageUrlValue] = useState(imageUrl);
 	const [titleValue, setTitleValue] = useState(title);
 	const contentRef = useRef(null);

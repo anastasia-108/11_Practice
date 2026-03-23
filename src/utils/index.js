@@ -13,3 +13,4 @@ export * from './ui/title/h3'
 export * from './ui/row/row-with-action';
 export * from './ui/table/table';
 export * from './ui/table/table-row';
+export * from './check-access';

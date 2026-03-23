@@ -2,9 +2,10 @@ import { Routes, Route } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { useLayoutEffect } from 'react';
 import styled from 'styled-components';
-import { Header, Footer, Modal } from './components';
+import { Header, Footer, Modal, PrivateContent } from './components';
 import { Authorization, Registration, Users, Post, Main } from './pages';
 import { setUser } from './store/user';
+import { ERROR } from './constants';
 
 const Page = styled.div`
 	display: flex;
@@ -15,7 +16,7 @@ const Page = styled.div`
 	margin: 0 auto;
 `;
 
-const Content = styled.div`
+const ContentContainer = styled.div`
 	height: 100%;
 	width: 880px;
 	margin: 175px auto 30px;
@@ -42,7 +43,7 @@ export const Blog = () => {
 	return (
 		<Page>
 			<Header />
-			<Content>
+			<ContentContainer>
 				<Routes>
 					<Route path="/" element={<Main />} />
 					<Route path="/login" element={<Authorization />} />
@@ -51,9 +52,9 @@ export const Blog = () => {
 					<Route path="/post/:postId" element={<Post />} />
 					<Route path="/post/:postId/edit" element={<Post />} />
 					<Route path="/post" element={<Post />} />
-					<Route path="*" element={<div>Ошибка</div>} />
+					<Route path="*" element={<PrivateContent error={ERROR.PAGE_NOT_EXIST}/>} />
 				</Routes>
-			</Content>
+			</ContentContainer>
 			<Footer />
 			<Modal />
 		</Page>

@@ -11,10 +11,10 @@ export const resetPostData = {
 
 export const loadPostAsync = (requestServer, postId) => async (dispatch) => {
 	const postData = await requestServer('fetchPostWithComments', postId);
-	if (postData.error) {
-		return;
+	if (postData.res) {
+		dispatch(setPostData(postData.res));
 	}
-	dispatch(setPostData(postData.res));
+	return postData;
 };
 
 export const savePostAsync = (requestServer, postId, newPostData) => async (dispatch) => {
