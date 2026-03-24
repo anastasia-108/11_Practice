@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styled from 'styled-components';
-import { selectUserId } from '../../../../store/user';
+import { selectUserId, selectUserRole } from '../../../../store/user';
 import { useServerRequest } from '../../../../hooks';
 import { addCommentAsync, removeCommentAsync } from '../../../../store/post';
 import { Icon, RowWithAction } from '../../../../utils';
 import { closeModal, openModal } from '../../../../store/app';
+import { ROLE } from '../../../../constants';
 
 const Textarea = styled.textarea`
 	flex: 1;
@@ -24,8 +25,6 @@ const Textarea = styled.textarea`
 const CommentsList = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 15px;
-
 	width: 100%;
 `;
 
@@ -58,6 +57,11 @@ const PostCommentsContainer = ({ comments, postId }) => {
 	const [newComment, setNewComment] = useState('');
 	const dispatch = useDispatch();
 	const userId = useSelector(selectUserId);
+	const userRoleId = useSelector(selectUserRole);
+	const isGuest = userRoleId === ROLE.GUEST;
+	const isAdminOrModerator = [ROLE.ADMIN, ROLE.MODERATOR].includes(userRoleId);
+
+
 	const requestServer = useServerRequest();
 
 	const onNewCommentAdd = (userId, postId, content) => {
@@ -80,29 +84,32 @@ const PostCommentsContainer = ({ comments, postId }) => {
 
 	return (
 		<>
-			<RowWithAction
-				onClick={() => {
-					onNewCommentAdd(userId, postId, newComment);
-				}}
-				title="Отправить комментарий"
-				iconClass="fa-paper-plane-o"
-				iconSize="18px"
-			>
-				<Textarea
-					name="comment"
-					value={newComment}
-					placeholder="Комментарий..."
-					onChange={({ target }) => setNewComment(target.value)}
-				></Textarea>
-			</RowWithAction>
+			{!isGuest && (
+				<RowWithAction
+					onClick={() => {
+						onNewCommentAdd(userId, postId, newComment);
+					}}
+					title="Отправить комментарий"
+					iconClass="fa-paper-plane-o"
+					iconSize="18px"
+				>
+					<Textarea
+						name="comment"
+						value={newComment}
+						placeholder="Комментарий..."
+						onChange={({ target }) => setNewComment(target.value)}
+					></Textarea>
+				</RowWithAction>
+			)}
 			<CommentsList>
 				{comments.map(({ id, content, publishedAt, author }) => (
 					<RowWithAction
 						key={id}
 						onClick={() => onCommentDelete(id)}
 						title="Удалить комментарий"
-						iconClass="fa-trash-o"
-						iconSize="18px"
+						iconClass='fa-trash-o'
+						iconSize='18px'
+						disabledIcon={isAdminOrModerator}
 					>
 						<Comment>
 							<CommentHeader>

@@ -15,16 +15,21 @@ const RowWithActionContainer = ({
 	title,
 	iconClass,
 	iconSize,
+	disabledIcon = true,
 }) => (
 	<div className={className}>
-		<RowContent >{children}</RowContent>
-		<IconButton
-			onClick={onClick}
-			title={title}
-			iconClass={`fa ${iconClass}`}
-			aria-hidden="true"
-			size={iconSize}
-		/>
+		<RowContent>{children}</RowContent>
+		{disabledIcon ? (
+			<IconButton
+				onClick={onClick}
+				title={title}
+				iconClass={`fa ${iconClass}`}
+				aria-hidden="true"
+				size={iconSize}
+			/>
+		) : (
+			<></>
+		)}
 	</div>
 );
 

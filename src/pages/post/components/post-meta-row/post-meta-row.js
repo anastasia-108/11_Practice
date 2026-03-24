@@ -1,8 +1,10 @@
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { useServerRequest } from '../../../../hooks';
 import styled from 'styled-components';
 import { Icon, IconButton } from '../../../../utils';
+import { selectUserRole } from '../../../../store/user';
+import { ROLE } from '../../../../constants';
 import { openModal, closeModal } from '../../../../store/app';
 import { removePostAsync } from '../../../../store/post';
 
@@ -34,6 +36,7 @@ export const PostMetaRow = ({
 	const dispatch = useDispatch();
 	const navigate = useNavigate();
 	const requestServer = useServerRequest();
+	const userRoleId = useSelector(selectUserRole);
 
 	const onPostDelete = (id) => {
 		dispatch(
@@ -56,21 +59,24 @@ export const PostMetaRow = ({
 				{publishedAt && <Icon iconClass="fa-calendar" />}
 				{publishedAt}
 			</Date>
-
-			<Actions>
-				<IconButton
-					onClick={() => editButtonOnClick()}
-					title={editButtonTitle}
-					iconClass={editButtonClass}
-					size={editButtonSize}
-				/>
-				{publishedAt && <IconButton
-					onClick={() => onPostDelete(id)}
-					title="Удалить статью"
-					iconClass="fa-trash"
-					size="18px"
-				/>}
-			</Actions>
+			{userRoleId === ROLE.ADMIN && (
+				<Actions>
+					<IconButton
+						onClick={() => editButtonOnClick()}
+						title={editButtonTitle}
+						iconClass={editButtonClass}
+						size={editButtonSize}
+					/>
+					{publishedAt && (
+						<IconButton
+							onClick={() => onPostDelete(id)}
+							title="Удалить статью"
+							iconClass="fa-trash"
+							size="18px"
+						/>
+					)}
+				</Actions>
+			)}
 		</MetaRow>
 	);
 };

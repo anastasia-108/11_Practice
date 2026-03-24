@@ -52,7 +52,10 @@ export const Blog = () => {
 					<Route path="/post/:postId" element={<Post />} />
 					<Route path="/post/:postId/edit" element={<Post />} />
 					<Route path="/post" element={<Post />} />
-					<Route path="*" element={<PrivateContent error={ERROR.PAGE_NOT_EXIST}/>} />
+					<Route
+						path="*"
+						element={<PrivateContent error={ERROR.PAGE_NOT_EXIST} />}
+					/>
 				</Routes>
 			</ContentContainer>
 			<Footer />
@@ -60,3 +63,4 @@ export const Blog = () => {
 		</Page>
 	);
 };
+

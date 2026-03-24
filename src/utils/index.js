@@ -14,3 +14,4 @@ export * from './ui/row/row-with-action';
 export * from './ui/table/table';
 export * from './ui/table/table-row';
 export * from './check-access';
+export * from './check-page-access';

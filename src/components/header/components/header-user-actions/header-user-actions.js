@@ -1,7 +1,12 @@
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import styled from 'styled-components';
-import { IconButton, IconLinkButton, PrimaryLinkButton } from '../../../../utils';
+import {
+	checkPageAccess,
+	IconButton,
+	IconLinkButton,
+	PrimaryLinkButton,
+} from '../../../../utils';
 import {
 	logoutUser,
 	selectUserRole,
@@ -32,10 +37,13 @@ const UserLogin = styled.p`
 
 export const UserActions = () => {
 	const navigate = useNavigate();
+	const location = useLocation();
 	const dispatch = useDispatch();
 	const roleId = useSelector(selectUserRole);
 	const login = useSelector(selectUserLogin);
 	const hash = useSelector(selectUserSessionHash);
+	const isAdmin = roleId === ROLE.ADMIN;
+	const isGuest = roleId === ROLE.GUEST;
 
 	const onLogout = async () => {
 		if (!hash) {
@@ -44,12 +52,15 @@ export const UserActions = () => {
 		await server.logoutRequest(hash);
 		dispatch(logoutUser(hash));
 		sessionStorage.removeItem('userData');
-		navigate('/login');
+		const isAllowed = checkPageAccess(location.pathname, ROLE.GUEST);
+		if (!isAllowed) {
+			navigate('/login');
+		}
 	};
 
 	return (
 		<Actions>
-			{roleId === ROLE.GUEST ? (
+			{isGuest ? (
 				<PrimaryLinkButton to="/login">Войти</PrimaryLinkButton>
 			) : (
 				<IconGroup>
@@ -69,19 +80,21 @@ export const UserActions = () => {
 					iconClass="fa-backward"
 					size="18px"
 				/>
-				<IconLinkButton
-					to="/post"
-					title="Создать статью"
-					iconClass="fa-file-text-o"
-					size="18px"
-				/>
-				{roleId === ROLE.ADMIN && (
-					<IconLinkButton
-						to="/users"
-						title="Пользователи"
-						iconClass="fa-users"
-						size="18px"
-					/>
+				{isAdmin && (
+					<>
+						<IconLinkButton
+							to="/post"
+							title="Создать статью"
+							iconClass="fa-file-text-o"
+							size="18px"
+						/>
+						<IconLinkButton
+							to="/users"
+							title="Пользователи"
+							iconClass="fa-users"
+							size="18px"
+						/>
+					</>
 				)}
 			</IconGroup>
 		</Actions>

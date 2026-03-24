@@ -1,6 +1,6 @@
 export const getCommentsCount = (comments = [], postId) => {
 	const postComments = comments.filter(
-		({ postId: commentPostId }) => postId === commentPostId,
+		({ post_id: commentPostId }) => postId === commentPostId,
 	);
 	return postComments.length;
 };
