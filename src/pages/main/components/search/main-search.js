@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { Input, Icon } from '../../../../utils';
 
@@ -27,4 +28,9 @@ export const MainSearch = ({ searchPhrase, onChange }) => {
 			<Icon iconClass="fa-search" size="18px" />
 		</MainSearchContainer>
 	);
+};
+
+MainSearch.propTypes = {
+	searchPhrase: PropTypes.string,
+	onChange: PropTypes.func,
 };

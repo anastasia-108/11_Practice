@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { IconButton } from '../..';
 
@@ -42,3 +43,11 @@ export const RowWithAction = styled(RowWithActionContainer)`
 
 	cursor: default;
 `;
+
+RowWithAction.propTypes = {
+	onClick: PropTypes.func,
+	title: PropTypes.string,
+	iconClass: PropTypes.string,
+	iconSize: PropTypes.string,
+	disabledIcon: PropTypes.bool,
+};

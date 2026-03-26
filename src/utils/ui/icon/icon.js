@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 const IconContainer = ({ className, iconClass }) => (
@@ -9,3 +10,7 @@ export const Icon = styled(IconContainer)`
 	height: ${({ size }) => size || 'inherit'};
 	width: ${({ size }) => size || 'inherit'};
 `;
+
+Icon.propTypes = {
+	iconClass: PropTypes.string,
+};

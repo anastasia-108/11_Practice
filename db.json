@@ -135,5 +135,28 @@
       "id": 3
     }
   ],
-  "sessions": []
+  "sessions": [
+    {
+      "hash": "ap0a2jzv8nq",
+      "user": {
+        "id": "001",
+        "login": "sai",
+        "password": "sai108",
+        "registred_at": "2026-02-11 12:00:18",
+        "role_id": 0
+      },
+      "id": 2
+    },
+    {
+      "hash": "yjg0vtfq5pm",
+      "user": {
+        "id": "001",
+        "login": "sai",
+        "password": "sai108",
+        "registred_at": "2026-02-11 12:00:18",
+        "role_id": 0
+      },
+      "id": 3
+    }
+  ]
 }

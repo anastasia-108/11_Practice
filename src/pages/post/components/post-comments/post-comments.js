@@ -6,7 +6,7 @@ import { useServerRequest } from '../../../../hooks';
 import { addCommentAsync, removeCommentAsync } from '../../../../store/post';
 import { Icon, RowWithAction } from '../../../../utils';
 import { closeModal, openModal } from '../../../../store/app';
-import { ROLE } from '../../../../constants';
+import { PROP_TYPE, ROLE } from '../../../../constants';
 
 const Textarea = styled.textarea`
 	flex: 1;
@@ -134,3 +134,8 @@ const PostCommentsContainer = ({ comments, postId }) => {
 export const PostComments = styled(PostCommentsContainer)`
 	width: 100%;
 `;
+
+PostComments.propTypes = {
+	comments: PROP_TYPE.POST_CARD_COMMENTS,
+	postId: PROP_TYPE.POST_CARD_ID,
+};

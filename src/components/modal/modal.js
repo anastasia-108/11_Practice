@@ -64,7 +64,6 @@ export const Modal = () => {
 						<PrimaryButton
 							onClick={onConfirm}
 							title="Да"
-							iconClass="fa-sign-out"
 							size="18px"
 						>
 							Да
@@ -72,7 +71,6 @@ export const Modal = () => {
 						<PrimaryButton
 							onClick={onCancel}
 							title="Отмена"
-							iconClass="fa-sign-out"
 							size="18px"
 						>
 							Отмена

@@ -1,7 +1,9 @@
+import PropTypes from 'prop-types';
 import { useState } from 'react';
 import styled from 'styled-components';
 import { RowWithAction, IconButton, TableRow } from '../../../../utils';
 import { useServerRequest } from '../../../../hooks';
+import { PROP_TYPE } from '../../../../constants';
 
 const SelectColumn = styled.div`
 	display: flex;
@@ -28,14 +30,16 @@ export const UserRow = ({
 
 	const onRoleSave = (userId, newUserRoleId) => {
 		requestServer('updateUserRole', userId, newUserRoleId).then((res) => {
-			if(res.error) return;
+			if (res.error) return;
 			setInitialRoleId(newUserRoleId);
 		});
 	};
 
 	return (
 		<RowWithAction
-			onClick={() => {onUserRemove(userId)}}
+			onClick={() => {
+				onUserRemove(userId);
+			}}
 			title="Удалить пользователя"
 			iconClass="fa-trash-o"
 			iconSize="18px"
@@ -52,9 +56,7 @@ export const UserRow = ({
 						))}
 					</select>
 					<IconButton
-						onClick={() =>
-							onRoleSave(userId, selectedRoleId)
-						}
+						onClick={() => onRoleSave(userId, selectedRoleId)}
 						title="Сохранить роль"
 						iconClass="fa-floppy-o"
 						size="18px"
@@ -64,4 +66,14 @@ export const UserRow = ({
 			</TableRow>
 		</RowWithAction>
 	);
+};
+
+UserRow.propTypes = {
+	columns: PropTypes.string,
+	userId: PROP_TYPE.USER_ID,
+	login: PROP_TYPE.USER_LOGIN,
+	registredAt: PROP_TYPE.USER_REGISTRED_AT,
+	userRoleId: PROP_TYPE.ROLE_ID,
+	roles: PROP_TYPE.ROLES,
+	onUserRemove: PropTypes.func,
 };

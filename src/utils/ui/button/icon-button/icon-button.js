@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { Icon } from '../../icon/icon';
 import { iconButtonStyles } from './icon-button-styles';
@@ -25,3 +26,11 @@ const IconButtonContainer = ({
 export const IconButton = styled(IconButtonContainer)`
 	${iconButtonStyles};
 `;
+
+IconButton.propTypes = {
+	onClick: PropTypes.func,
+	title: PropTypes.string,
+	iconClass: PropTypes.string,
+	size: PropTypes.string,
+	disabled: PropTypes.bool,
+};

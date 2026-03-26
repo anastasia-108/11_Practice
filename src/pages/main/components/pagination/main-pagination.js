@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { PrimaryButton } from '../../../../utils';
 
@@ -28,4 +29,10 @@ export const MainPagination = ({ page, lastPage, setPage }) => {
 			</PrimaryButton>
 		</PaginationContainer>
 	);
+};
+
+MainPagination.propTypes = {
+	page: PropTypes.number,
+	lastPage: PropTypes.number,
+	setPage: PropTypes.func,
 };

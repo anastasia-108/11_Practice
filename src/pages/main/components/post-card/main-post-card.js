@@ -1,6 +1,7 @@
 import styled from 'styled-components';
 import { Icon } from '../../../../utils';
 import { Link } from 'react-router-dom';
+import { PROP_TYPE } from '../../../../constants';
 
 const PostCardContainer = styled.div``;
 
@@ -81,4 +82,12 @@ export const MainPostCard = ({ id, title, imageUrl, publishedAt, commentsCount }
 			</PostCardList>
 		</PostCardContainer>
 	);
+};
+
+MainPostCard.propTypes = {
+	id: PROP_TYPE.POST_CARD_ID,
+	title: PROP_TYPE.POST_CARD_TITLE,
+	imageUrl: PROP_TYPE.POST_CARD_IMAGE_URL,
+	publishedAt: PROP_TYPE.POST_CARD_PUBLISHED_AT,
+	commentsCount: PROP_TYPE.POST_CARD_COMMENTS_COUNT,
 };

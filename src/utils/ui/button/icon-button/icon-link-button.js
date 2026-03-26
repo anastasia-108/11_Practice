@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { Link } from 'react-router-dom';
 import { Icon } from '../../icon/icon';
@@ -20,3 +21,10 @@ const IconLinkButtonContainer = ({
 export const IconLinkButton = styled(IconLinkButtonContainer)`
 	${iconButtonStyles};
 `;
+
+IconLinkButton.propTypes = {
+	to: PropTypes.string,
+	title: PropTypes.string,
+	iconClass: PropTypes.string,
+	iconMargin: PropTypes.string,
+};

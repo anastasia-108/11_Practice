@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
 import styled from 'styled-components';
 
@@ -15,6 +16,14 @@ const InputContainer = styled.input`
 	}
 `;
 
-export const Input = forwardRef(({ type = 'text', placeholder, ...props }, ref) => (
-	<InputContainer type={type} placeholder={placeholder} ref={ref} {...props} />
-));
+export const Input = forwardRef(
+	({ type = 'text', placeholder, padding, ...props }, ref) => (
+		<InputContainer type={type} placeholder={placeholder} ref={ref} {...props} />
+	),
+);
+
+Input.propTypes = {
+	type: PropTypes.string,
+	placeholder: PropTypes.string,
+	padding: PropTypes.string,
+};

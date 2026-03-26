@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { useServerRequest } from '../../../../hooks';
@@ -7,6 +8,7 @@ import { selectUserRole } from '../../../../store/user';
 import { ROLE } from '../../../../constants';
 import { openModal, closeModal } from '../../../../store/app';
 import { removePostAsync } from '../../../../store/post';
+import { PROP_TYPE } from '../../../../constants'
 
 const MetaRow = styled.div`
 	display: flex;
@@ -79,4 +81,13 @@ export const PostMetaRow = ({
 			)}
 		</MetaRow>
 	);
+};
+
+PostMetaRow.propTypes = {
+	id: PROP_TYPE.POST_CARD_ID,
+	publishedAt: PROP_TYPE.POST_CARD_PUBLISHED_AT,
+	editButtonOnClick: PropTypes.func,
+	editButtonTitle: PropTypes.string,
+	editButtonClass: PropTypes.string,
+	editButtonSize: PropTypes.string,
 };

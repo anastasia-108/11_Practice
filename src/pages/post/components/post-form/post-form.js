@@ -7,6 +7,7 @@ import { FormLayout, Input } from '../../../../utils';
 import { PostMetaRow } from '../post-meta-row/post-meta-row';
 import { sanitizeContent } from './utils/sanitize-content';
 import { savePostAsync } from '../../../../store/post';
+import { PROP_TYPE } from '../../../../constants';
 
 const ContainerContent = styled.div`
 	width: 100%;
@@ -109,3 +110,12 @@ const PostFormContainer = ({ post: { id, title, imageUrl, content, publishedAt }
 export const PostForm = styled(PostFormContainer)`
 	width: 100%;
 `;
+
+
+PostForm.propTypes = {
+	id: PROP_TYPE.POST_CARD_ID,
+	title: PROP_TYPE.POST_CARD_TITLE,
+	imageUrl: PROP_TYPE.POST_CARD_IMAGE_URL,
+	content: PROP_TYPE.POST_CARD_CONTENT,
+	publishedAt: PROP_TYPE.POST_CARD_PUBLISHED_AT,
+};
