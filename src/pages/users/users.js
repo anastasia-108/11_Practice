@@ -51,14 +51,14 @@ export const Users = () => {
 		<PrivateContent access={[ROLE.ADMIN]} error={errorMessage}>
 			<H2>Пользователи</H2>
 			<Table>
-				<TableRow columns={COLUMNS}>
+				<TableRow $columns={COLUMNS}>
 					<div>Логин</div>
 					<div>Дата регистрации</div>
 					<div>Роль</div>
 				</TableRow>
 				{users.map(({ id, login, registredAt, roleId }) => (
 					<UserRow
-						columns={COLUMNS}
+						$columns={COLUMNS}
 						key={id}
 						id={id}
 						login={login}

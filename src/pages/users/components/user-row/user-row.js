@@ -12,7 +12,7 @@ const SelectColumn = styled.div`
 `;
 
 export const UserRow = ({
-	columns,
+	$columns,
 	id: userId,
 	login,
 	registredAt,
@@ -44,7 +44,7 @@ export const UserRow = ({
 			iconClass="fa-trash-o"
 			iconSize="18px"
 		>
-			<TableRow columns={columns}>
+			<TableRow $columns={$columns}>
 				<div>{login}</div>
 				<div>{registredAt}</div>
 				<SelectColumn>

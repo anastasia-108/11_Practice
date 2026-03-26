@@ -26,7 +26,4 @@ export const PROP_TYPE = {
 	USER_ID: PropTypes.string.isRequired,
 	USER_LOGIN: PropTypes.string.isRequired,
 	USER_REGISTRED_AT: PropTypes.string.isRequired,
-
-
-
 };
